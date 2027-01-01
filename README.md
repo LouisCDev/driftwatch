@@ -2,11 +2,7 @@
 
 Finds infrastructure that was changed by hand. Every morning it runs CloudFormation drift detection on each stack and emails what differs, property by property.
 
-```mermaid
-flowchart LR
-  S[EventBridge Scheduler] --> L[Lambda] --> CFN[CloudFormation drift detection]
-  L -- only when something is wrong --> SNS[SNS email]
-```
+![driftwatch architecture on AWS](docs/architecture.png)
 
 A stack that cannot be checked is reported as `UNKNOWN`, never as clean.
 
